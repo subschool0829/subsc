@@ -68,7 +68,7 @@
       <div class="box" id="due"></div>
       <h2>お振込先</h2>
       <div class="box" id="bank"></div>
-      <p class="note">振込名義は「会員番号＋お名前」でお願いします（例：S013 タケザワ）。現金の場合は、教室でメンターにお渡しください。お支払いの確認ができると、このページに「お支払い済み」と表示されます。</p>
+      <p class="note">振込名義は「会員番号＋お名前」でお願いします<span id="memEx">（例：S013 タケザワ）</span>。現金の場合は、教室でメンターにお渡しください。お支払いの確認ができると、このページに「お支払い済み」と表示されます。</p>
     </div>
 
     <div id="paidBox" hidden>
@@ -100,7 +100,9 @@
     document.title = b.monthLabel + 'のご請求｜みんなのサブスク';
     document.getElementById('title').textContent = b.monthLabel + 'のご請求';
     document.getElementById('to').textContent = b.to;
-    document.getElementById('meta').textContent = '請求番号 ' + b.id;
+    var memNo = (b.items || []).map(function(i){ return i.sid; }).filter(Boolean)[0] || '';
+    document.getElementById('meta').textContent = '請求番号 ' + b.id + (memNo ? '　／　会員番号 ' + memNo : '');
+    var mx = document.getElementById('memEx'); if (mx && memNo) mx.innerHTML = '（会員番号は <b>' + memNo + '</b>。例：' + memNo + ' ○○○○）';
     document.getElementById('total').textContent = yen(b.total);
     document.getElementById('badge').innerHTML = paid ? '<span class="badge paid">お支払い済み</span>' : '<span class="badge due">お支払い待ち</span>';
     document.getElementById('items').innerHTML = b.items.map(function(i){

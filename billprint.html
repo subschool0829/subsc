@@ -113,11 +113,11 @@
 
   function invoicePage(b){
     var first = b.students[0] || {};
-    var kana = '（例：' + esc(first.id || 'S000') + ' ' + '○○○○）';
+    var kana = '（会員番号は <b style="color:#000">' + esc(first.id || '') + '</b>。例：' + esc(first.id || 'S000') + ' ○○○○）';
     var rows = b.items.map(function(i){ return '<tr><td>' + esc(i.label) + (i.note ? '<small>' + esc(i.note) + '</small>' : '') + '</td><td class="r">' + yen(i.amount) + '</td></tr>'; }).join('');
     return '<section class="page">' + (b.status === '下書き' ? '<div class="draft">下書き（未確定）</div>' : '')
       + '<div class="brand">みんなのサブスク</div><h1>' + esc(R.monthLabel) + ' ご請求書</h1>'
-      + '<div class="head"><div class="to">' + esc(b.to) + '</div><div class="meta">請求番号 ' + esc(b.id) + '<br>発行日 ' + jd(document.getElementById('issue').value) + '</div></div>'
+      + '<div class="head"><div class="to">' + esc(b.to) + '</div><div class="meta">請求番号 ' + esc(b.id) + '<br>会員番号 <b style="font-size:12pt;color:#000">' + esc(first.id || '') + '</b><br>発行日 ' + jd(document.getElementById('issue').value) + '</div></div>'
       + '<div class="total"><span>ご請求金額（税込）</span><b>' + yen(b.total) + '</b></div>'
       + '<table><tr><th>内容</th><th class="r">金額</th></tr>' + rows + '<tr class="sum"><td>合計</td><td class="r">' + yen(b.total) + '</td></tr></table>'
       + '<div class="due">お支払い期限　<span>' + jd(R.due, true) + '</span>まで</div>'
